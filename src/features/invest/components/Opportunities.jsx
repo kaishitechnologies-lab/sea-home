@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  Ruler, Building2, BedDouble, Mountain, Landmark, Trees, Mail, Lock, ArrowRight,
+  Ruler, Building2, BedDouble, Mountain, Landmark, Trees, ArrowRight, X,
 } from "lucide-react";
 
 const DATA = [
@@ -13,7 +13,6 @@ const DATA = [
     m1: ["Projected IRR", "16.4%"], m2: ["Approved Keys", "32 Boutique Suites"],
     list: ["140m Direct White Sand Frontage", "Coast Conservation Dept (CCD) Pre-Cleared", "Tokyo Architectural Concept Pack Included"],
     lkr: "~LKR 555,000,000", usd: "$1,850,000",
-    btn1: "Memo (PDF)", btn2: "Due Diligence",
   },
   {
     img: "/invest.02.webp",
@@ -24,7 +23,6 @@ const DATA = [
     m1: ["Net Rental Yield", "10.8%"], m2: ["Tax Exemption", "25-Yr 0% Corp Tax"],
     list: ["Offshore SEZ Status (Act No. 11 of 2021)", "Zero Foreign Exchange Controls (100% Repatriation)", "LEED Platinum Certified with Marina Views"],
     lkr: "~LKR 420,000,000", usd: "$1,400,000",
-    btn1: "Prospectus", btn2: "Legal Counsel",
   },
   {
     img: "/invest.03.jpeg",
@@ -35,7 +33,6 @@ const DATA = [
     m1: ["Operational Yield", "14.2% Net"], m2: ["Net Cash Flow", "$135,000 / Year"],
     list: ["Fully Operational with 88% Year-Round Occupancy", "Solar Microgrid + 100kVA Industrial Backup", "Commercial Liquor & Restaurant Licenses Active"],
     lkr: "~LKR 285,000,000", usd: "$950,000",
-    btn1: "Audited P&L", btn2: "Tokyo Video Tour",
   },
   {
     img: "/invest.04.jpg",
@@ -46,7 +43,6 @@ const DATA = [
     m1: ["Blended Yield", "11.5% ROI"], m2: ["Residency Visa", "10-Yr Golden Visa"],
     list: ["6 Operational Luxury Heritage Chalets", "Certified Organic Single-Estate Ceylon Black Tea", "Perpetual Mountain Spring Water Extraction Rights"],
     lkr: "~LKR 234,000,000", usd: "$780,000",
-    btn1: "Crop Dossier", btn2: "Inquire Desk", Btn2Icon: Mail,
   },
   {
     img: "/invest.05.jpeg",
@@ -57,7 +53,6 @@ const DATA = [
     m1: ["NNN Net Yield", "9.4% USD"], m2: ["Lease Term", "10-Yr Anchor Tenants"],
     list: ["Tenanted by Michelin-Guide Dining & Gem Brands", "Zero Vacancy History in 15 Consecutive Years", "Unrivaled Capital Preservation & Trophy Status"],
     lkr: "~LKR 630,000,000", usd: "$2,100,000",
-    btn1: "Leases", btn2: "Private Showing", Btn2Icon: Lock,
   },
   {
     img: "/invest.06.jpeg",
@@ -68,19 +63,93 @@ const DATA = [
     m1: ["Projected Equity Multiple", "2.8x MOIC"], m2: ["Sub-division", "5 Private Villa Plots"],
     list: ["Clean Bim Saviya Class 1 Title (Direct Owner)", "Paved Road Access, 3-Phase Power & Deep Well", "Private Sandy Swimming Cove Access"],
     lkr: "~LKR 186,000,000", usd: "$620,000",
-    btn1: "Topo Survey", btn2: "Inquire Plot",
   },
 ];
 
-function Card({ d }) {
-  const { Over, Btn2Icon } = d;
+/* ---------- Popup / Modal ---------- */
+function Popup({ open, onClose, mode, property }) {
+  if (!open) return null;
+  const isExplore = mode === "explore";
+
+  return (
+    <div className="inv-popup-overlay" onClick={onClose}>
+      <div className="inv-popup" onClick={(e) => e.stopPropagation()}>
+        <button className="inv-popup-close" onClick={onClose} aria-label="Close">
+          <X size={18} />
+        </button>
+
+        {property && (
+          <>
+            <img className="inv-popup-img" src={property.img} alt={property.title} />
+            <div className="inv-popup-body">
+              <span className="inv-popup-tag">{property.b1}</span>
+              <h3>{property.title}</h3>
+              <p className="inv-popup-loc">{property.loc}</p>
+
+              {isExplore ? (
+                <>
+                  <div className="inv-popup-metrics">
+                    <div>
+                      <small>{property.m1[0]}</small>
+                      <b>{property.m1[1]}</b>
+                    </div>
+                    <div>
+                      <small>{property.m2[0]}</small>
+                      <b>{property.m2[1]}</b>
+                    </div>
+                  </div>
+                  <ul className="inv-popup-list">
+                    {property.list.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                  <div className="inv-popup-price">
+                    <span>Asking Price (USD)</span>
+                    <b>{property.usd}</b>
+                    <small>{property.lkr}</small>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h4 className="inv-popup-h4">Book a Viewing / Consultation</h4>
+                  <form
+                    className="inv-popup-form"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      alert("Booking request sent! Our team will reach out shortly.");
+                      onClose();
+                    }}
+                  >
+                    <input type="text" placeholder="Full Name" required />
+                    <input type="email" placeholder="Email Address" required />
+                    <input type="tel" placeholder="Phone Number" required />
+                    <input type="date" required />
+                    <textarea placeholder="Message (optional)" rows={3} />
+                    <button type="submit" className="inv-popup-submit">
+                      Confirm Booking
+                    </button>
+                  </form>
+                </>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Card({ d, onAction }) {
+  const { Over } = d;
   return (
     <article className="inv-card">
       <div className="inv-card-img">
         <img
           src={d.img}
           alt={d.title}
-          onError={(e) => { e.currentTarget.src = "/buy-property.jpeg"; }}
+          onError={(e) => {
+            e.currentTarget.src = "/buy-property.jpeg";
+          }}
         />
         <div className="inv-badges">
           <span className="dark">{d.b1}</span>
@@ -108,7 +177,9 @@ function Card({ d }) {
         </div>
 
         <ul>
-          {d.list.map((t) => <li key={t}>{t}</li>)}
+          {d.list.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
         </ul>
 
         <div className="inv-ask">
@@ -117,11 +188,14 @@ function Card({ d }) {
             <b>{d.lkr}</b>
           </div>
           <div className="inv-usd">{d.usd}</div>
+          
+          {/* Updated Button Layout */}
           <div className="inv-btns">
-            <button className="solid">{d.btn1}</button>
-            <button className="link">
-              {Btn2Icon && <Btn2Icon className="inv-ic" size="1em" strokeWidth={2} />}
-              {d.btn2}
+            <button className="btn-explore" onClick={() => onAction("explore", d)}>
+              Explore
+            </button>
+            <button className="btn-book" onClick={() => onAction("book", d)}>
+              Book
             </button>
           </div>
         </div>
@@ -131,6 +205,14 @@ function Card({ d }) {
 }
 
 export default function Opportunities() {
+  const [popup, setPopup] = useState({ open: false, mode: null, property: null });
+
+  const handleAction = (mode, property) => {
+    setPopup({ open: true, mode, property });
+  };
+
+  const closePopup = () => setPopup({ open: false, mode: null, property: null });
+
   return (
     <section className="inv-opps">
       <div className="inv-opps-head">
@@ -139,12 +221,22 @@ export default function Opportunities() {
           <h2>Curated Institutional Opportunities</h2>
         </div>
         <a href="#">
-          Explore all 320+ listings <ArrowRight className="inv-ic" size="1em" strokeWidth={2.2} />
+          Explore all 320+ listings{" "}
+          <ArrowRight className="inv-ic" size="1em" strokeWidth={2.2} />
         </a>
       </div>
       <div className="inv-opps-grid">
-        {DATA.map((d) => <Card key={d.title} d={d} />)}
+        {DATA.map((d) => (
+          <Card key={d.title} d={d} onAction={handleAction} />
+        ))}
       </div>
+
+      <Popup
+        open={popup.open}
+        mode={popup.mode}
+        property={popup.property}
+        onClose={closePopup}
+      />
     </section>
   );
 }

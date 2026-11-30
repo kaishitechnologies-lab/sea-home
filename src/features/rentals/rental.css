@@ -1493,3 +1493,579 @@
   .rm-overlay,
   .rm-dialog { animation: none; }
 }
+/* =========================================
+   RESPONSIVE (tablet + mobile)
+   Appended after the existing rules so it overrides them
+========================================= */
+
+/* Safety net: stop any element from causing sideways scrolling */
+.rentals-page-wrapper {
+  overflow-x: clip;
+}
+.rentals-page-wrapper img {
+  max-width: 100%;
+}
+
+/* ---------- Large tablet / small laptop (≤ 1100px) ---------- */
+@media (max-width: 1100px) {
+  .pg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter-grid-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guarantee-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .offmarket-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 40px;
+  }
+  .offmarket-buttons {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ---------- Tablet (≤ 900px) ---------- */
+@media (max-width: 900px) {
+  .rentals-container,
+  .rentals-content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero-title {
+    font-size: 34px;
+  }
+
+  /* Grid/Map toggle moves out of the absolute corner and sits under the text */
+  .view-toggle {
+    position: static;
+    margin-top: 18px;
+    display: inline-flex;
+  }
+
+  .sort-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .sort-title {
+    flex: none;
+    width: 100%;
+    margin: 0;
+  }
+  .sort-right {
+    max-width: 100%;
+  }
+
+  .pg-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .guarantee-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .guarantee-title {
+    font-size: 26px;
+  }
+
+  .offmarket-title {
+    font-size: 30px;
+  }
+}
+
+/* ---------- Phone (≤ 600px) ---------- */
+@media (max-width: 600px) {
+  .rentals-container,
+  .rentals-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Hero */
+  .hero-section {
+    padding: 28px 0 32px;
+  }
+  .hero-badges-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hero-title {
+    font-size: 28px;
+  }
+  .hero-subtitle {
+    font-size: 15px;
+  }
+  .view-toggle {
+    width: 100%;
+  }
+  .btn-view-mode {
+    flex: 1;
+    justify-content: center;
+    height: 34px;
+  }
+
+  /* Filters */
+  .filter-card {
+    padding: 18px 16px 20px;
+  }
+  .filter-grid-top {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .filter-bedroom-group {
+    width: 100%;
+  }
+  .filter-bedroom-group button {
+    flex: 1;
+    width: auto;
+  }
+  .filter-bottom-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .filter-tags-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filter-tags-group::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-tags-group .filter-label {
+    flex: none;
+    white-space: nowrap;
+  }
+  .filter-tag {
+    flex: none;
+  }
+  .filter-actions-group {
+    justify-content: space-between;
+  }
+  .btn-apply {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Sort bar */
+  .sort-section {
+    padding: 22px 0 18px;
+  }
+  .sort-title {
+    font-size: 17px;
+  }
+  .sort-right {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .sort-right::-webkit-scrollbar {
+    display: none;
+  }
+  .sort-label,
+  .sort-btn,
+  .currency-toggle {
+    flex: none;
+  }
+  .sort-btn {
+    white-space: nowrap;
+  }
+  .currency-toggle {
+    margin-left: 0;
+  }
+
+  /* Cards */
+  .pg-grid {
+    grid-template-columns: 1fr;
+  }
+  .pc-badges {
+    flex-wrap: wrap;
+    max-width: calc(100% - 56px);
+  }
+  .pc-title {
+    font-size: 18px;
+  }
+  .pc-specs {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  /* Pagination */
+  .pg-controls {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .pg-next {
+    margin-left: 0;
+  }
+
+  /* Guarantee section */
+  .guarantee-bg {
+    padding: 40px 0;
+  }
+  .guarantee-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .guarantee-title {
+    font-size: 22px;
+  }
+  .guarantee-protocol-badge {
+    white-space: normal;
+  }
+
+  /* Off-market banner */
+  .offmarket-wrapper {
+    padding: 40px 0;
+  }
+  .offmarket-box {
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+  .offmarket-title {
+    font-size: 24px;
+  }
+  .offmarket-desc {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+  .offmarket-features {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .btn-offmarket-pri,
+  .btn-offmarket-sec {
+    width: 100%;
+  }
+
+  /* Modals */
+  .rm-input,
+  .rm-select,
+  .rm-textarea {
+    font-size: 16px; /* stops iOS Safari from zooming in on focus */
+  }
+  .rm-seg button {
+    font-size: 12px;
+  }
+  .pd-title {
+    font-size: 20px;
+  }
+  .pd-price {
+    font-size: 22px;
+  }
+  .pd-specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .pd-spec {
+    font-size: 12px;
+    gap: 5px;
+    padding: 10px 4px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   RESPONSIVE (tablet + mobile)
+   Appended after the existing rules so it overrides them
+========================================= */
+
+/* Safety net: stop any element from causing sideways scrolling */
+.rentals-page-wrapper {
+  overflow-x: clip;
+}
+.rentals-page-wrapper img {
+  max-width: 100%;
+}
+
+/* ---------- Large tablet / small laptop (≤ 1100px) ---------- */
+@media (max-width: 1100px) {
+  .pg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter-grid-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guarantee-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .offmarket-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 40px;
+  }
+  .offmarket-buttons {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ---------- Tablet (≤ 900px) ---------- */
+@media (max-width: 900px) {
+  .rentals-container,
+  .rentals-content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero-title {
+    font-size: 34px;
+  }
+
+  /* Grid/Map toggle moves out of the absolute corner and sits under the text */
+  .view-toggle {
+    position: static;
+    margin-top: 18px;
+    display: inline-flex;
+  }
+
+  .sort-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .sort-title {
+    flex: none;
+    width: 100%;
+    margin: 0;
+  }
+  .sort-right {
+    max-width: 100%;
+  }
+
+  .pg-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .guarantee-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .guarantee-title {
+    font-size: 26px;
+  }
+
+  .offmarket-title {
+    font-size: 30px;
+  }
+}
+
+/* ---------- Phone (≤ 600px) ---------- */
+@media (max-width: 600px) {
+  .rentals-container,
+  .rentals-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Hero */
+  .hero-section {
+    padding: 28px 0 32px;
+  }
+  .hero-badges-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hero-title {
+    font-size: 28px;
+  }
+  .hero-subtitle {
+    font-size: 15px;
+  }
+  .view-toggle {
+    width: 100%;
+  }
+  .btn-view-mode {
+    flex: 1;
+    justify-content: center;
+    height: 34px;
+  }
+
+  /* Filters */
+  .filter-card {
+    padding: 18px 16px 20px;
+  }
+  .filter-grid-top {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .filter-bedroom-group {
+    width: 100%;
+  }
+  .filter-bedroom-group button {
+    flex: 1;
+    width: auto;
+  }
+  .filter-bottom-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .filter-tags-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filter-tags-group::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-tags-group .filter-label {
+    flex: none;
+    white-space: nowrap;
+  }
+  .filter-tag {
+    flex: none;
+  }
+  .filter-actions-group {
+    justify-content: space-between;
+  }
+  .btn-apply {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Sort bar */
+  .sort-section {
+    padding: 22px 0 18px;
+  }
+  .sort-title {
+    font-size: 17px;
+  }
+  .sort-right {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .sort-right::-webkit-scrollbar {
+    display: none;
+  }
+  .sort-label,
+  .sort-btn,
+  .currency-toggle {
+    flex: none;
+  }
+  .sort-btn {
+    white-space: nowrap;
+  }
+  .currency-toggle {
+    margin-left: 0;
+  }
+
+  /* Cards */
+  .pg-grid {
+    grid-template-columns: 1fr;
+  }
+  .pc-badges {
+    flex-wrap: wrap;
+    max-width: calc(100% - 56px);
+  }
+  .pc-title {
+    font-size: 18px;
+  }
+  .pc-specs {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  /* Pagination */
+  .pg-controls {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .pg-next {
+    margin-left: 0;
+  }
+
+  /* Guarantee section */
+  .guarantee-bg {
+    padding: 40px 0;
+  }
+  .guarantee-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .guarantee-title {
+    font-size: 22px;
+  }
+  .guarantee-protocol-badge {
+    white-space: normal;
+  }
+
+  /* Off-market banner */
+  .offmarket-wrapper {
+    padding: 40px 0;
+  }
+  .offmarket-box {
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+  .offmarket-title {
+    font-size: 24px;
+  }
+  .offmarket-desc {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+  .offmarket-features {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .btn-offmarket-pri,
+  .btn-offmarket-sec {
+    width: 100%;
+  }
+
+  /* Modals */
+  .rm-input,
+  .rm-select,
+  .rm-textarea {
+    font-size: 16px; /* stops iOS Safari from zooming in on focus */
+  }
+  .rm-seg button {
+    font-size: 12px;
+  }
+  .pd-title {
+    font-size: 20px;
+  }
+  .pd-price {
+    font-size: 22px;
+  }
+  .pd-specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .pd-spec {
+    font-size: 12px;
+    gap: 5px;
+    padding: 10px 4px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
