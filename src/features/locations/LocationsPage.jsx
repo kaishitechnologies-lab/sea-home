@@ -14,6 +14,9 @@ import { FeaturedDestination, CityCard } from "./components/LocationCards";
 import ProvinceBrowser from "./components/ProvinceBrowser";
 import WhyChoose from "./components/WhyChoose";
 import RelocationBanner from "./components/RelocationBanner";
+import DestinationModal from "./components/DestinationModal";
+import RequestForm from "./components/RequestForm";
+import { toDestination } from "./utils/destinations";
 import "./locations.css";
 
 const regions = [
@@ -40,6 +43,16 @@ export default function LocationsPage() {
   const [region, setRegion] = useState(regions[0]);
   const [view, setView] = useState("grid");
 
+  // Modal state
+  const [dest, setDest] = useState(null);       // listings + details modal
+  const [request, setRequest] = useState(null); // { mode, destination }
+
+  const openDestination = (raw, kind) => setDest(toDestination(raw, kind));
+  const openRequest = (mode, destination = null) => {
+    setDest(null);
+    setRequest({ mode, destination });
+  };
+
   const handleFilter = () => {
     console.log({ search, budget, vibe, region });
   };
@@ -57,7 +70,7 @@ export default function LocationsPage() {
 
   return (
     <div className="loc">
-      {/* 1. Hero Section - Centered & Light Blue Background */}
+      {/* 1. Hero */}
       <section className="loc__hero">
         <div className="loc__hero-badge">
           <Send size={14} /> Your Journey to a New Home Starts Here
@@ -70,7 +83,7 @@ export default function LocationsPage() {
         </p>
       </section>
 
-      {/* 2. Search & Filter Bar - Floating Card Style */}
+      {/* 2. Search & Filter Bar */}
       <div className="loc__search-container">
         <div className="loc__search-bar">
           <label className="loc__input-group loc__input-group--search">
@@ -145,8 +158,11 @@ export default function LocationsPage() {
         </div>
       </div>
 
-      {/* 4. Content Sections */}
-      <FeaturedDestination data={featured} />
+      {/* 4. Content */}
+      <FeaturedDestination
+        data={featured}
+        onExplore={(d) => openDestination(d, "featured")}
+      />
 
       <section className="cities">
         <div className="cities__head">
@@ -163,7 +179,11 @@ export default function LocationsPage() {
         {visibleCities.length > 0 ? (
           <div className="cities__grid">
             {visibleCities.map((c) => (
-              <CityCard key={c.id} city={c} />
+              <CityCard
+                key={c.id}
+                city={c}
+                onExplore={(city) => openDestination(city, "city")}
+              />
             ))}
           </div>
         ) : (
@@ -173,7 +193,28 @@ export default function LocationsPage() {
 
       <ProvinceBrowser />
       <WhyChoose />
-      <RelocationBanner />
+      <RelocationBanner
+        onRelocate={() => openRequest("relocation")}
+        onSpeak={() => openRequest("specialist")}
+      />
+
+      {/* Modals */}
+      {dest && (
+        <DestinationModal
+          dest={dest}
+          onClose={() => setDest(null)}
+          onRequest={(mode) => openRequest(mode, dest.name)}
+        />
+      )}
+
+      {request && (
+        <RequestForm
+          mode={request.mode}
+          destination={request.destination}
+          budgets={budgets}
+          onClose={() => setRequest(null)}
+        />
+      )}
     </div>
   );
 }

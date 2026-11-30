@@ -9,7 +9,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-export function FeaturedDestination({ data }) {
+export function FeaturedDestination({ data, onExplore }) {
   const getStatIcon = (label) => {
     if (label.includes("Rent")) return <Banknote size={14} />;
     if (label.includes("Connectivity")) return <Wifi size={14} />;
@@ -72,7 +72,7 @@ export function FeaturedDestination({ data }) {
             ))}
           </div>
 
-          <button className="feat__cta">
+          <button className="feat__cta" onClick={() => onExplore(data)}>
             {data.cta} <ArrowRight size={18} />
           </button>
         </div>
@@ -81,8 +81,7 @@ export function FeaturedDestination({ data }) {
   );
 }
 
-/* ---- THIS WAS MISSING ---- */
-export function CityCard({ city }) {
+export function CityCard({ city, onExplore }) {
   return (
     <article className="city">
       <div
@@ -116,7 +115,7 @@ export function CityCard({ city }) {
           ))}
         </ul>
 
-        <button className="city__cta">
+        <button className="city__cta" onClick={() => onExplore(city)}>
           {city.cta} <ArrowRight size={16} />
         </button>
       </div>

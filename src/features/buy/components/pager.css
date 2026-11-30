@@ -1,0 +1,74 @@
+/* ===== PAGER ===== */
+.buy-pager {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Inter', sans-serif;
+}
+.buy-pager .pg-num {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: transparent;
+  color: #0f2a4a;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+}
+.buy-pager .pg-num.active {
+  background: #0b4a7a;
+  color: #fff;
+}
+.buy-pager .pg-num:hover:not(.active) {
+  background: #eef3ff;
+}
+.buy-pager .pg-arrow {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #eef3ff;
+  color: #0b4a7a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 0;
+}
+.buy-pager .pg-arrow:disabled {
+  background: #f5f8fe;
+  color: #b8c6dc;
+  cursor: default;
+}
+.buy-pager .pg-next {
+  height: 52px;
+  padding: 0 28px;
+  margin-left: 12px;
+  border-radius: 26px;
+  background: #e4ecfb;
+  color: #1a5dc8;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border: 0;
+}
+.buy-pager .pg-next:hover:not(:disabled) {
+  background: #d6e3f9;
+}
+.buy-pager .pg-next:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+@media (max-width: 560px) {
+  .buy-pager {
+    flex-wrap: wrap;
+  }
+  .buy-pager .pg-next {
+    margin-left: 0;
+  }
+}
