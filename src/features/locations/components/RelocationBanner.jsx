@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, MessageSquare, SearchCheck } from "lucide-react";
 
-export default function RelocationBanner() {
+export default function RelocationBanner({ onRelocate, onSpeak }) {
   return (
     <section className="reloc">
       <div className="reloc__left">
@@ -19,9 +19,9 @@ export default function RelocationBanner() {
           <Link to="/properties" className="reloc__btn reloc__btn--white">
             Browse All Properties <ArrowRight size={13} />
           </Link>
-          <Link to="/contact" className="reloc__btn reloc__btn--ghost">
+          <button type="button" className="reloc__btn reloc__btn--ghost" onClick={onSpeak}>
             <MessageSquare size={13} /> Speak with Relocation Specialist
-          </Link>
+          </button>
         </div>
       </div>
 
@@ -34,7 +34,9 @@ export default function RelocationBanner() {
           Tell us your budget and lease duration. We will scout unlisted
           off-market villas for your arrival.
         </p>
-        <button type="button">Submit Relocation Request</button>
+        <button type="button" onClick={onRelocate}>
+          Submit Relocation Request
+        </button>
       </div>
     </section>
   );

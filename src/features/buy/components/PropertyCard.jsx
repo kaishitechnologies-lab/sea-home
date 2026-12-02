@@ -1,10 +1,11 @@
 import { useState } from "react";
 import {
   Heart, TrendingUp, BadgeCheck, Banknote, Leaf, Landmark, Gauge, MapPin,
-  BarChart3, FileText, ShieldCheck, CalendarDays, ArrowRight,
+  BarChart3, ShieldCheck, CalendarDays, ArrowRight, Mail,
 } from "lucide-react";
+import PropertyModal from "./PropertyModal";
+import { PROPERTY_IMAGES, FALLBACK_IMAGES } from "./propertyImages";
 
-// icon name (used in properties.jsx) -> icon component
 const ICONS = {
   favorite: Heart,
   trending_up: TrendingUp,
@@ -16,7 +17,7 @@ const ICONS = {
   location_on: MapPin,
   analytics: BarChart3,
   bar_chart: BarChart3,
-  description: FileText,
+  description: BarChart3,
   verified_user: ShieldCheck,
   calendar_month: CalendarDays,
   arrow_forward: ArrowRight,
@@ -27,26 +28,29 @@ const Icon = ({ n }) => {
   return <Cmp className="buy-icon" size="1em" strokeWidth={2} />;
 };
 
-const IMAGES = ["/buy-property.jpeg", "/images%20(2).jpeg"];
-
 export default function PropertyCard({ p }) {
-  const [i, setI] = useState(0);
+  const images = PROPERTY_IMAGES[p.id] || FALLBACK_IMAGES;
+  const [imgIndex, setImgIndex] = useState(0);
+  const [modal, setModal] = useState(null); // null | "view" | "contact"
+
+  const onImgError = () => {
+    if (imgIndex < images.length - 1) setImgIndex(imgIndex + 1);
+  };
 
   return (
     <article className="buy-card">
       <div className="buy-card-img">
-        <img
-          src={IMAGES[i]}
-          alt=""
-          onError={() => i < IMAGES.length - 1 && setI(i + 1)}
-        />
+        <img src={images[imgIndex]} alt={p.title} onError={onImgError} />
+
         <div className="buy-badges">
           <span className={`buy-badge ${p.badge1.color}`}>{p.badge1.text}</span>
           <span className="buy-badge white">{p.badge2}</span>
         </div>
+
         <button className="buy-fav" aria-label="Favorite">
           <Icon n="favorite" />
         </button>
+
         <div className="buy-overlay">
           <Icon n={p.overlay.icon} />
           <span>
@@ -88,15 +92,19 @@ export default function PropertyCard({ p }) {
         </div>
 
         <div className="buy-actions">
-          <button className="buy-ghost">
-            <Icon n={p.action.icon} />
-            {p.action.label}
+          <button className="buy-ghost" onClick={() => setModal("contact")}>
+            <Mail className="buy-icon" size="1em" strokeWidth={2} />
+            Contact
           </button>
-          <button className="buy-details">
+          <button className="buy-details" onClick={() => setModal("view")}>
             View Details <Icon n="arrow_forward" />
           </button>
         </div>
       </div>
+
+      {modal && (
+        <PropertyModal p={p} mode={modal} onClose={() => setModal(null)} />
+      )}
     </article>
   );
 }

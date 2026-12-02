@@ -14,15 +14,13 @@
 
 .inv-wide{width:100%;margin:0 auto;padding:0 40px}
 
-/* ===== HERO (full-width background, content aligned with navbar) ===== */
+/* ===== HERO ===== */
 .inv-hero{
   background:#eef3ff;
   padding:42px 0 14px;
-  /* colour bleeds to both screen edges, no 100vw => no horizontal scrollbar */
   box-shadow:0 0 0 100vmax #eef3ff;
   clip-path:inset(0 -100vmax);
 }
-
 .inv-pill{display:inline-flex;align-items:center;gap:8px;height:26px;padding:0 14px;border-radius:13px;
   background:#dbe6fd;font-size:12px;font-weight:700;letter-spacing:.3px;color:#0f2a4a}
 .inv-dot{display:block;width:8px;height:8px;border-radius:50%;background:#1d6fe0}
@@ -30,7 +28,7 @@
   letter-spacing:-.8px;color:#0b4a7a}
 .inv-hero p{max-width:700px;margin-top:12px;font-size:15.5px;line-height:26px;color:#3b4d69}
 
-/* ===== BLUE BAND (full-width background, content aligned with navbar) ===== */
+/* ===== BLUE BAND ===== */
 .inv-band{
   background:#eef3ff;
   margin-top:32px;
@@ -38,7 +36,6 @@
   box-shadow:0 0 0 100vmax #eef3ff;
   clip-path:inset(0 -100vmax);
 }
-
 .inv-stats{width:var(--col);margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .inv-stat{background:#fff;border-radius:16px;padding:17px 16px 16px;min-height:106px;
   box-shadow:0 4px 14px rgba(15,42,74,.10)}
@@ -108,11 +105,43 @@
   font-size:12px;color:#4a5a73}
 .inv-ask-top b{font-size:11.5px;font-weight:700;color:#334a6b}
 .inv-usd{margin-top:4px;font-size:24px;line-height:30px;font-weight:800;color:#0b4a7a}
-.inv-btns{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
-.inv-btns .solid{height:30px;border-radius:15px;background:#0b4a7a;color:#fff;font-size:11.5px;font-weight:700}
-.inv-btns .link{display:flex;align-items:center;justify-content:center;gap:6px;height:30px;
-  font-size:11.5px;font-weight:700;color:#0b5a8f}
-.inv-btns .link .inv-ic{font-size:15px}
+
+/* ===== FIXED BUTTONS (Overrides base reset) ===== */
+.inv-btns {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Explore Button (Light Blue Pill) */
+.inv-btns .btn-explore {
+  height: 38px !important;
+  border-radius: 19px !important;
+  background: #eef3ff !important; /* Forces the light blue bg */
+  color: #0b4a7a !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Book Button (Solid Dark Blue Pill) */
+.inv-btns .btn-book {
+  height: 38px !important;
+  border-radius: 19px !important;
+  background: #0b4a7a !important; /* Forces the dark blue bg */
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 /* ===== SIMULATOR ===== */
 .inv-sim-wrap{width:var(--col);margin:40px auto 0}
@@ -186,6 +215,214 @@
 .inv-banner .white{background:#fff;color:#0b4a7a}
 .inv-banner .ghost{background:rgba(255,255,255,.16);color:#fff}
 
+/* ===== POPUP / MODAL ===== */
+.inv-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.inv-popup {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.inv-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s;
+}
+
+.inv-popup-close:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.inv-popup-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0;
+}
+
+.inv-popup-body {
+  padding: 20px 22px 24px;
+}
+
+.inv-popup-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #0a7d4f;
+  background: #e6f5ee;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.inv-popup-body h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.inv-popup-loc {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 16px;
+}
+
+.inv-popup-metrics {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.inv-popup-metrics > div {
+  flex: 1;
+  background: #f7f8fa;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.inv-popup-metrics small {
+  display: block;
+  font-size: 11px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.inv-popup-metrics b {
+  font-size: 16px;
+  color: #111827;
+}
+
+.inv-popup-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+.inv-popup-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: #374151;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.inv-popup-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #0a7d4f;
+  font-weight: 700;
+}
+
+.inv-popup-price {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 14px;
+}
+
+.inv-popup-price span {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.inv-popup-price b {
+  font-size: 22px;
+  color: #111827;
+}
+
+.inv-popup-price small {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.inv-popup-h4 {
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+
+.inv-popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inv-popup-form input,
+.inv-popup-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.inv-popup-form input:focus,
+.inv-popup-form textarea:focus {
+  border-color: #0a7d4f;
+}
+
+.inv-popup-submit {
+  margin-top: 6px;
+  padding: 12px;
+  background: #0a7d4f;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.inv-popup-submit:hover {
+  background: #08603c;
+}
+
 /* ===== RESPONSIVE ===== */
 @media(max-width:1100px){
   .inv-page{width:calc(100% - 32px)}
@@ -204,4 +441,98 @@
   .inv-stats,.inv-screener-row,.inv-opps-grid,.inv-legal-grid{grid-template-columns:1fr}
   .inv-opps-head{flex-direction:column;align-items:flex-start;gap:12px}
   .inv-banner h2{font-size:22px;line-height:30px}
+}
+
+@media (max-width: 768px) {
+  .inv-popup {
+    max-width: 100%;
+    border-radius: 14px;
+  }
+  .inv-popup-img {
+    height: 160px;
+  }
+  .inv-popup-body {
+    padding: 16px 16px 20px;
+  }
+  .inv-popup-metrics {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .inv-popup-price b {
+    font-size: 19px;
+  }
+  .inv-btns {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .inv-popup-overlay {
+    padding: 10px;
+    align-items: flex-end;
+  }
+  .inv-popup {
+    max-height: 92vh;
+    border-radius: 16px 16px 0 0;
+  }
+  .inv-popup-img {
+    height: 140px;
+  }
+  .inv-popup-body h3 {
+    font-size: 16px;
+  }
+  .inv-popup-form input,
+  .inv-popup-form textarea {
+    font-size: 16px;
+  }
+}
+/* ===== FIXED BUTTONS ===== */
+.inv-btns {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Explore Button (Light Blue Pill) */
+.inv-btns .btn-explore {
+  height: 38px !important;
+  border-radius: 19px !important;
+  background: #eef3ff !important; /* The light blue background */
+  color: #0b4a7a !important;      /* Dark blue text */
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none !important;
+}
+
+/* Book Button (Solid Dark Blue Pill) */
+.inv-btns .btn-book {
+  height: 38px !important;
+  border-radius: 19px !important;
+  background: #0b4a7a !important; /* The solid dark blue background */
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none !important;
+}
+
+/* ===== EXPLORE BUTTON BACKGROUND ===== */
+.inv-btns .btn-explore {
+  background: #d6e4fb !important;
+  border: 1px solid #b7cdf2 !important;
+  color: #0b4a7a !important;
+  transition: background 0.2s;
+}
+
+.inv-btns .btn-explore:hover {
+  background: #c4d8f8 !important;
 }
